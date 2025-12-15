@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Mahasiswa & Usia</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            width: 350px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: purple;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: purple;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Data Mahasiswa & Usia</h2>
+
+        <input type="text" id="nama" placeholder="Nama Mahasiswa">
+        <input type="text" id="nim" placeholder="NIM">
+        <input type="number" id="tahun" placeholder="Tahun Lahir">
+
+        <button onclick="tampilkan()">Tampilkan</button>
+
+        <div id="output"></div>
+    </div>
+
+    <script>
+        // Function utama untuk menampilkan data
+        function tampilkan() {
+            let nama = document.getElementById("nama").value;
+            let nim = document.getElementById("nim").value;
+            let tahun = document.getElementById("tahun").value;
+
+            let usia = hitungUsia(tahun); // panggil function hitung usia
+
+            document.getElementById("output").innerHTML =
+                "Nama : " + nama + "<br>" +
+                "NIM : " + nim + "<br>" +
+                "Usia : " + usia + " tahun";
+        }
+
+        // Function untuk menghitung usia
+        function hitungUsia(tahunLahir) {
+            let tahunSekarang = new Date().getFullYear();
+            return tahunSekarang - tahunLahir;
+        }
+    </script>
+
+</body>
+</html>
